@@ -10,7 +10,7 @@ import (
 type ProductHandler struct {
 }
 
-var slugRegex = regexp.MustCompile(`^[a-z0-9]+(?:[-.][a-z0-9])*$`)
+var slugRegex = regexp.MustCompile(`^[a-z0-9]+(?:[-.][a-z0-9]+)*$`)
 
 func NewProductHandler() *ProductHandler {
 	return &ProductHandler{}
@@ -35,12 +35,16 @@ func (p *ProductHandler) GetProductBySlugV1(ctx *gin.Context) {
 
 	slug := ctx.Param("slug")
 
-	if slugRegex.MatchString(slug) {
-
+	if !slugRegex.MatchString(slug) {
+		ctx.JSON(http.StatusBadRequest, gin.H{
+			"error": "Slug must contain  only lowercase letter, number, hyphens and dots",
+		})
+		return
 	}
 
 	ctx.JSON(http.StatusOK, gin.H{
 		"message": "Get product by slug v1",
+		"slug":    slug,
 	})
 }
 
