@@ -9,7 +9,11 @@ import (
 type CategoryHandler struct {
 }
 
-// var slugRegex = regexp.MustCompile(`^[a-z0-9]+(?:[-.][a-z0-9]+)*$`)
+var validCategory = map[string]bool{
+	"php":    true,
+	"python": true,
+	"golang": true,
+}
 
 func NewCategoryHandler() *CategoryHandler {
 	return &CategoryHandler{}
@@ -43,6 +47,23 @@ func (p *CategoryHandler) GetCategoryBySlugV1(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, gin.H{
 		"message": "Get category by slug v1",
 		"slug":    slug,
+	})
+}
+
+func (p *CategoryHandler) GetCategoryByCategoryV1(ctx *gin.Context) {
+
+	category := ctx.Param("category")
+
+	if !validCategory[category] {
+		ctx.JSON(http.StatusBadRequest, gin.H{
+			"error": "Category must be one of: PHP, Python, Golang",
+		})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{
+		"message":  "Category found",
+		"category": category,
 	})
 }
 

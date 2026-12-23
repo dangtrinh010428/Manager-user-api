@@ -33,11 +33,11 @@ func main() {
 			product.DELETE("/:id", ProductHandlerV1.DeleteProductV1)
 		}
 
-		category := v1.Group("/category")
+		category := v1.Group("/categories")
 		{
 			CategoryHandlerV1 := V1handler.NewCategoryHandler()
 			category.GET("", CategoryHandlerV1.GetCategoryV1)
-			category.GET("/:slug", CategoryHandlerV1.GetCategoryBySlugV1)
+			category.GET("/:category", CategoryHandlerV1.GetCategoryByCategoryV1)
 			category.POST("", CategoryHandlerV1.PostCategoryV1)
 			category.PUT("/:id", CategoryHandlerV1.PutCategoryV1)
 			category.DELETE("/:id", CategoryHandlerV1.DeleteCategoryV1)
