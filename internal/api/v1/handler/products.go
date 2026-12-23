@@ -35,7 +35,9 @@ func (p *ProductHandler) GetProductBySlugV1(ctx *gin.Context) {
 
 	slug := ctx.Param("slug")
 
-	if slugRegex.MatchString(slug)
+	if slugRegex.MatchString(slug) {
+
+	}
 
 	ctx.JSON(http.StatusOK, gin.H{
 		"message": "Get product by slug v1",
